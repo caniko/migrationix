@@ -82,7 +82,7 @@
         migrationixPackage = self.packages.${pkgs.stdenv.hostPlatform.system}.migrationix;
       };
       migrationix = self.packages.${pkgs.stdenv.hostPlatform.system}.migrationix;
-      cargo-fmt = craneLib.cargoFmt commonArgs;
+      cargo-fmt = craneLib.cargoFmt (commonArgs // {cargoExtraArgs = "";});
       cargo-test = craneLib.cargoTest (commonArgs
         // {
           inherit cargoArtifacts;
